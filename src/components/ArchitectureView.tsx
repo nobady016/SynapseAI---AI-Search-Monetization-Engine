@@ -37,17 +37,39 @@ export const ArchitectureView: React.FC = () => {
     <div className="space-y-6">
       
       {/* Overview Header */}
-      <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-2">
-        <div className="flex items-center gap-2 text-blue-400 font-bold text-xs uppercase tracking-wider">
-          <Layers className="w-4 h-4" />
-          <span>System Pipeline & Dataflow</span>
+      <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-blue-400 font-bold text-xs uppercase tracking-wider">
+              <Layers className="w-4 h-4" />
+              <span>System Pipeline & Dataflow</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-white">
+              End-to-End SynapseAI Engine Architecture
+            </h2>
+          </div>
+          <a
+            href="/api/download-diagram"
+            download="SynapseAI_Architecture_Diagram.jpg"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-lg shadow-blue-500/20 flex-shrink-0"
+          >
+            <span>Download Diagram (JPG)</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
         </div>
-        <h2 className="text-xl sm:text-2xl font-extrabold text-white">
-          End-to-End SynapseAI Engine Architecture
-        </h2>
         <p className="text-xs sm:text-sm text-slate-400 max-w-3xl leading-relaxed">
           A high-throughput, low-latency search pipeline designed to replace traditional keyword auction ad-tech with intelligent generative contextual commerce units.
         </p>
+
+        {/* High Resolution Visual Diagram */}
+        <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950/80 p-2 shadow-2xl">
+          <img
+            src="/architecture_diagram.jpg"
+            alt="SynapseAI System Architecture Diagram"
+            className="w-full h-auto rounded-xl object-cover max-h-[460px] mx-auto hover:scale-[1.01] transition-transform duration-300"
+            referrerPolicy="no-referrer"
+          />
+        </div>
       </div>
 
       {/* 4 Pipeline Stages */}

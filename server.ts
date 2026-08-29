@@ -9,6 +9,17 @@ dotenv.config();
 const app = express();
 const PORT = 3000;
 
+// Direct Download endpoint for architecture diagram with forced image/jpeg content type
+app.get(["/api/download-diagram", "/architecture_diagram.jpg"], (req, res) => {
+  const filePath = path.join(process.cwd(), "public", "architecture_diagram.jpg");
+  res.setHeader("Content-Type", "image/jpeg");
+  res.setHeader("Content-Disposition", 'inline; filename="SynapseAI_Architecture_Diagram.jpg"');
+  res.sendFile(filePath);
+});
+
+// Serve public folder statically explicitly
+app.use(express.static(path.join(process.cwd(), "public")));
+
 app.use(express.json());
 
 // In-memory aggregates for the executive dashboard
