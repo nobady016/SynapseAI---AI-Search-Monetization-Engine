@@ -1,0 +1,6 @@
+{
+  "name": "SynapseAI - AI Search Monetization Engine",
+  "description": "Next-generation AI search engine solving the zero-click monetization dilemma with contextual commerce, dynamic model routing, and real-time inference economics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
